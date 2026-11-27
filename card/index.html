@@ -42,7 +42,7 @@ a{color:inherit}
 @keyframes pulse{0%{transform:scale(.7);opacity:0}30%{opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .hint{color:var(--y);font-size:17px;text-align:center}
 
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,420px)}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,420px)}
 .btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:27px;background:var(--y);color:var(--k);text-decoration:none;font-size:21px}
 .btn.wide{grid-column:1/-1;background:var(--r);color:var(--y)}
 .btn:active{transform:scale(.97)}
@@ -61,7 +61,7 @@ h2{font-size:clamp(30px,8.4vw,44px);line-height:1;letter-spacing:-.01em;margin-b
 .logos a{display:flex;align-items:center;justify-content:center;transition:opacity .2s}
 .logos a:hover{opacity:.7}
 .logos img{display:block;width:var(--w);max-width:100%;height:auto}
-@media(min-width:700px){.logos{grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px;gap:44px 30px}.logos img{width:calc(var(--w) * 1.2)}}
+@media(min-width:700px){.logos{max-width:560px;gap:44px 30px}.logos img{width:calc(var(--w) * 1.2)}}
 footer{background:var(--k);color:var(--y);padding:40px 22px 56px;text-align:center;font-size:18px;line-height:1.6}
 footer .cv{font-size:30px}
 /* prova B: solo la card nera e gialla, pagina semplice (?tema=nero / ?tema=bianco) */
@@ -96,10 +96,9 @@ html[data-tema=bianco] .face{box-shadow:0 24px 50px -22px rgba(13,11,8,.45)}
   </div>
   <p class="hint cv" id="hint">muovila col dito, toccala per girarla</p>
   <nav class="actions cv">
-    <a class="btn" href="tel:+393779951275">chiama</a>
+    <a class="btn" href="https://www.instagram.com/giamostudio/" target="_blank" rel="noopener">instagram</a>
     <a class="btn" href="https://api.whatsapp.com/send?phone=393779951275">whatsapp</a>
     <a class="btn" href="mailto:infogiamostudio@gmail.com">mail</a>
-    <a class="btn" href="https://www.instagram.com/giamostudio/" target="_blank" rel="noopener">instagram</a>
     <a class="btn wide" href="giamo-studio.vcf" download="Gianmarco Tubani - Giamo Studio.vcf">salva contatto</a>
   </nav>
 </section>
