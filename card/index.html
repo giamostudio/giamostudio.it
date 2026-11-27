@@ -211,7 +211,6 @@ html[data-tema=bianco] .face{box-shadow:0 24px 50px -22px rgba(13,11,8,.45)}
     if(typeof D.requestPermission==='function'){D.requestPermission().then(s=>{if(s==='granted')start()}).catch(()=>{asked=false})}
     else start();
   }
-  addEventListener('click',askGyro); // qualsiasi tocco sulla pagina attiva il movimento col telefono
   hint.textContent=HINT_F;
   // piccolo movimento d'ingresso: fa capire che la card si muove
   const front=card.querySelector('.front'), back=card.querySelector('.back'); let showingFront=null;
