@@ -48,22 +48,20 @@ a{color:inherit}
 .btn:active{transform:scale(.97)}
 
 /* sezioni gialle */
-.paper{background:var(--y);padding:64px 22px 56px}
-.wrap{max-width:760px;margin:0 auto}
-h2{font-size:clamp(44px,12vw,76px);line-height:.92;letter-spacing:-.01em;margin-bottom:34px}
-.serv{list-style:none;display:grid;gap:30px}
-.serv li{display:grid;grid-template-columns:44px 1fr;column-gap:6px;scroll-margin-top:30px;border-radius:12px;transition:background .5s}
+.paper{background:var(--y);padding:56px 22px 48px;text-align:center}
+.wrap{max-width:620px;margin:0 auto}
+h2{font-size:clamp(30px,8.4vw,44px);line-height:1;letter-spacing:-.01em;margin-bottom:28px}
+.serv{list-style:none;display:grid;gap:22px}
+.serv li{scroll-margin-top:30px;border-radius:12px;padding:8px 6px;transition:background .5s}
 .serv li.flash{background:rgba(238,40,42,.14)}
-.serv .num{font-size:34px;color:var(--r);transform:rotate(-12deg);transform-origin:50% 60%;line-height:1.15}
-.serv h3{font-size:clamp(30px,8vw,44px);line-height:1;font-weight:400}
-.serv p{grid-column:2;font-size:18px;line-height:1.38;margin-top:8px;max-width:34em;font-weight:500}
-.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.logos a{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;border:2px solid var(--k);border-radius:12px;padding:16% 14%;transition:background .2s}
-.logos a:hover{background:rgba(13,11,8,.06)}
-.logos img{width:100%;height:100%;min-width:0;object-fit:contain}
-.own{margin-top:26px;font-size:18px;font-weight:500}
-.own a{font-weight:700}
-@media(min-width:700px){.logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.serv h3{font-size:clamp(23px,6.2vw,28px);line-height:1.05;font-weight:400}
+.serv .num{display:inline-block;color:var(--r);font-size:.8em;margin-right:.3em;transform:rotate(-12deg) translateY(-.06em)}
+.serv p{font-size:16px;line-height:1.42;margin:8px auto 0;max-width:29em;font-weight:500}
+.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;align-items:center;gap:34px 14px;max-width:420px;margin:0 auto}
+.logos a{display:flex;align-items:center;justify-content:center;transition:opacity .2s}
+.logos a:hover{opacity:.7}
+.logos img{display:block;width:var(--w);max-width:100%;height:auto}
+@media(min-width:700px){.logos{grid-template-columns:repeat(4,minmax(0,1fr));max-width:640px;gap:44px 30px}.logos img{width:calc(var(--w) * 1.2)}}
 footer{background:var(--k);color:var(--y);padding:40px 22px 56px;text-align:center;font-size:18px;line-height:1.6}
 footer .cv{font-size:30px}
 /* prova B: solo la card nera e gialla, pagina semplice (?tema=nero / ?tema=bianco) */
@@ -73,7 +71,6 @@ html[data-tema] body,html[data-tema] .stage,html[data-tema] .paper,html[data-tem
 html[data-tema] .hint{color:var(--mut)}
 html[data-tema] .btn{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
 html[data-tema] .btn.wide{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-html[data-tema] .logos a{border:1.5px solid var(--line)}
 html[data-tema=nero] .logos img{filter:invert(1)}
 html[data-tema] .paper#servizi{padding-top:40px}
 html[data-tema] footer{border-top:1px solid var(--line)}
@@ -102,7 +99,7 @@ html[data-tema=bianco] .face{box-shadow:0 24px 50px -22px rgba(13,11,8,.45)}
     <a class="btn" href="tel:+393779951275">chiama</a>
     <a class="btn" href="https://api.whatsapp.com/send?phone=393779951275">whatsapp</a>
     <a class="btn" href="mailto:infogiamostudio@gmail.com">mail</a>
-    <a class="btn" href="#servizi">servizi</a>
+    <a class="btn" href="https://www.instagram.com/giamostudio/" target="_blank" rel="noopener">instagram</a>
     <a class="btn wide" href="giamo-studio.vcf" download="Gianmarco Tubani - Giamo Studio.vcf">salva contatto</a>
   </nav>
 </section>
@@ -111,10 +108,10 @@ html[data-tema=bianco] .face{box-shadow:0 24px 50px -22px rgba(13,11,8,.45)}
   <div class="wrap">
     <h2 class="cv">cosa facciamo</h2>
     <ol class="serv">
-      <li id="s1"><span class="num cv">1</span><h3 class="cv">brand e grafica</h3><p>Identità visive, loghi e tutta la grafica che serve dopo: locandine e contenuti per eventi, merch, presentazioni.</p></li>
-      <li id="s2"><span class="num cv">2</span><h3 class="cv">marketing e social</h3><p>Direzione creativa continuativa, piani editoriali, contenuti, campagne Meta Ads e newsletter.</p></li>
-      <li id="s3"><span class="num cv">3</span><h3 class="cv">soluzioni ia</h3><p>Automazioni, gestionali su misura e assistenti che tolgono ore di lavoro ripetitivo.</p></li>
-      <li id="s4"><span class="num cv">4</span><h3 class="cv">siti web ed e-commerce</h3><p>Siti veloci, landing page e negozi Shopify, dal progetto al caricamento dei prodotti.</p></li>
+      <li id="s1"><h3 class="cv"><span class="num">1</span>brand e grafica</h3><p>Identità visive, loghi e tutta la grafica che serve dopo: locandine e contenuti per eventi, merch, presentazioni.</p></li>
+      <li id="s2"><h3 class="cv"><span class="num">2</span>marketing e social</h3><p>Direzione creativa continuativa, piani editoriali, contenuti, campagne Meta Ads e newsletter.</p></li>
+      <li id="s3"><h3 class="cv"><span class="num">3</span>soluzioni ia</h3><p>Integrazione dell'intelligenza artificiale nel tuo lavoro: automazioni, gestionali e assistenti su misura per lavorare meglio e in meno tempo.</p></li>
+      <li id="s4"><h3 class="cv"><span class="num">4</span>siti web ed e-commerce</h3><p>Siti veloci, landing page e negozi Shopify, dal progetto al caricamento dei prodotti.</p></li>
     </ol>
   </div>
 </section>
@@ -123,20 +120,19 @@ html[data-tema=bianco] .face{box-shadow:0 24px 50px -22px rgba(13,11,8,.45)}
   <div class="wrap">
     <h2 class="cv">abbiamo lavorato con</h2>
     <div class="logos">
-      <a href="https://www.instagram.com/balaganroma/" target="_blank" rel="noopener"><img src="loghi/balagan.png" alt="Balagan Roma"></a>
-      <a href="https://www.instagram.com/littleamericastore/" target="_blank" rel="noopener"><img src="loghi/little-america.png" alt="Little America"></a>
-      <a href="https://www.instagram.com/circoloilluminati/" target="_blank" rel="noopener"><img src="loghi/circolo.png" alt="Circolo degli Illuminati"></a>
-      <a href="https://www.instagram.com/amiciebuonvino/" target="_blank" rel="noopener"><img src="loghi/amici-buon-vino.png" alt="Amici & Buon Vino"></a>
-      <a href="https://www.instagram.com/parcocaracalla/" target="_blank" rel="noopener"><img src="loghi/parco-caracalla.png" alt="Parco Caracalla"></a>
-      <a href="https://www.instagram.com/amor_runclub/" target="_blank" rel="noopener"><img src="loghi/amor-run-club.png" alt="Amor Run Club"></a>
-      <a href="https://www.instagram.com/raw_125_/" target="_blank" rel="noopener"><img src="loghi/raw125.png" alt="RAW 125"></a>
-      <a href="https://www.instagram.com/sunday.collectiv3/" target="_blank" rel="noopener"><img src="loghi/sunday-collective.png" alt="Sunday Collective"></a>
-      <a href="https://www.instagram.com/amor_tours/" target="_blank" rel="noopener"><img src="loghi/amor-tours.png" alt="Amor Tours"></a>
-      <a href="https://www.instagram.com/amor_cooking/" target="_blank" rel="noopener"><img src="loghi/amor-cooking.png" alt="Amor Cooking"></a>
-      <a href="https://romadv.it/" target="_blank" rel="noopener"><img src="loghi/romadv.png" alt="ROMADV"></a>
-      <a href="https://www.instagram.com/otticacasaccia/" target="_blank" rel="noopener"><img src="loghi/ottica-casaccia.png" alt="Ottica Casaccia"></a>
+      <a href="https://www.instagram.com/balaganroma/" target="_blank" rel="noopener"><img src="loghi/balagan.png" style="--w:59px" alt="Balagan Roma"></a>
+      <a href="https://www.instagram.com/littleamericastore/" target="_blank" rel="noopener"><img src="loghi/little-america.png" style="--w:96px" alt="Little America"></a>
+      <a href="https://www.instagram.com/circoloilluminati/" target="_blank" rel="noopener"><img src="loghi/circolo.png" style="--w:58px" alt="Circolo degli Illuminati"></a>
+      <a href="https://www.instagram.com/amiciebuonvino/" target="_blank" rel="noopener"><img src="loghi/amici-buon-vino.png" style="--w:95px" alt="Amici & Buon Vino"></a>
+      <a href="https://www.instagram.com/parcocaracalla/" target="_blank" rel="noopener"><img src="loghi/parco-caracalla.png" style="--w:89px" alt="Parco Caracalla"></a>
+      <a href="https://www.instagram.com/amor_runclub/" target="_blank" rel="noopener"><img src="loghi/amor-run-club.png" style="--w:90px" alt="Amor Run Club"></a>
+      <a href="https://www.instagram.com/raw_125_/" target="_blank" rel="noopener"><img src="loghi/raw125.png" style="--w:77px" alt="RAW 125"></a>
+      <a href="https://www.instagram.com/sunday.collectiv3/" target="_blank" rel="noopener"><img src="loghi/sunday-collective.png" style="--w:89px" alt="Sunday Collective"></a>
+      <a href="https://www.instagram.com/amor_tours/" target="_blank" rel="noopener"><img src="loghi/amor-tours.png" style="--w:91px" alt="Amor Tours"></a>
+      <a href="https://romadv.it/" target="_blank" rel="noopener"><img src="loghi/romadv.png" style="--w:111px" alt="ROMADV"></a>
+      <a href="https://www.instagram.com/otticacasaccia/" target="_blank" rel="noopener"><img src="loghi/ottica-casaccia.png" style="--w:81px" alt="Ottica Casaccia"></a>
+      <a href="https://midivrs.com" target="_blank" rel="noopener"><img src="loghi/midivrs.png" style="--w:74px" alt="Midivrs"></a>
     </div>
-    <p class="own">E un prodotto nostro: <a href="https://midivrs.com" target="_blank" rel="noopener">Midivrs</a>.</p>
   </div>
 </section>
 
@@ -145,6 +141,7 @@ html[data-tema=bianco] .face{box-shadow:0 24px 50px -22px rgba(13,11,8,.45)}
   <p>Gianmarco Tubani · Roma</p>
   <p><a href="mailto:infogiamostudio@gmail.com">infogiamostudio@gmail.com</a></p>
   <p><a href="tel:+393779951275" style="white-space:nowrap">+39 377 995 1275</a></p>
+  <p><a href="https://www.instagram.com/giamostudio/" target="_blank" rel="noopener">@giamostudio</a></p>
 </footer>
 
 <script>
