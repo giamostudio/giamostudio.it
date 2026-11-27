@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Giamo Studio — Gianmarco Tubani</title>
+<meta name="description" content="Giamo Studio, Roma: brand e grafica, marketing e social, soluzioni IA, siti web ed e-commerce.">
+<meta property="og:title" content="Giamo Studio — Gianmarco Tubani">
+<meta property="og:description" content="Brand e grafica · Marketing e social · Soluzioni IA · Siti web ed e-commerce">
+<meta property="og:image" content="https://giamostudio.it/card/img/og.jpg">
+<meta property="og:url" content="https://giamostudio.it/card/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0D0B08">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="img/fronte.png" as="image">
+<script>(()=>{const t=new URLSearchParams(location.search).get('tema');if(t==='nero'||t==='bianco'){document.documentElement.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='nero'?'#0D0B08':'#FFFFFF'}})()</script>
+<style>
+@font-face{font-family:"Coolvetica";src:url(fonts/coolvetica.woff2) format("woff2");font-display:swap}
+:root{--y:#FED519;--r:#EE282A;--k:#0D0B08}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--k);color:var(--k);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.cv{font-family:"Coolvetica","Helvetica Neue",Arial,sans-serif;font-weight:400}
+
+/* palco della card */
+.stage{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 20px 36px}
+.scene{width:min(78vw,calc(66svh * 58 / 86),420px);aspect-ratio:58/86;perspective:1100px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden;background:var(--y);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.face img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.front{transform:rotateY(0deg) translateZ(1px)}
+.back{transform:rotateY(180deg) translateZ(1px)}
+.glare{position:absolute;inset:0;pointer-events:none;border-radius:10px;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.38),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light;opacity:var(--go,0);transition:opacity .3s}
+.card .back a{position:absolute;display:block;border-radius:50%;pointer-events:none}
+.card.flipped .back a{pointer-events:auto}
+.card.flipped .front{pointer-events:none}
+.card .back a.n::after{content:"";position:absolute;inset:18%;border:2px solid var(--r);border-radius:50%;opacity:0;animation:none}
+.card.flipped .back a.n::after{animation:pulse 2.2s ease-out .6s infinite}
+.card .back a.l{border-radius:6px}
+@keyframes pulse{0%{transform:scale(.7);opacity:0}30%{opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.hint{color:var(--y);font-size:17px;text-align:center}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,420px)}
+.btn{display:flex;align-items:center;justify-content:center;height:54px;border-radius:27px;background:var(--y);color:var(--k);text-decoration:none;font-size:21px}
+.btn.wide{grid-column:1/-1;background:var(--r);color:var(--y)}
+.btn:active{transform:scale(.97)}
+
+/* sezioni gialle */
+.paper{background:var(--y);padding:64px 22px 56px}
+.wrap{max-width:760px;margin:0 auto}
+h2{font-size:clamp(44px,12vw,76px);line-height:.92;letter-spacing:-.01em;margin-bottom:34px}
+.serv{list-style:none;display:grid;gap:30px}
+.serv li{display:grid;grid-template-columns:44px 1fr;column-gap:6px;scroll-margin-top:30px;border-radius:12px;transition:background .5s}
+.serv li.flash{background:rgba(238,40,42,.14)}
+.serv .num{font-size:34px;color:var(--r);transform:rotate(-12deg);transform-origin:50% 60%;line-height:1.15}
+.serv h3{font-size:clamp(30px,8vw,44px);line-height:1;font-weight:400}
+.serv p{grid-column:2;font-size:18px;line-height:1.38;margin-top:8px;max-width:34em;font-weight:500}
+.logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.logos a{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;border:2px solid var(--k);border-radius:12px;padding:16% 14%;transition:background .2s}
+.logos a:hover{background:rgba(13,11,8,.06)}
+.logos img{width:100%;height:100%;min-width:0;object-fit:contain}
+.own{margin-top:26px;font-size:18px;font-weight:500}
+.own a{font-weight:700}
+@media(min-width:700px){.logos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+footer{background:var(--k);color:var(--y);padding:40px 22px 56px;text-align:center;font-size:18px;line-height:1.6}
+footer .cv{font-size:30px}
+/* prova B: solo la card nera e gialla, pagina semplice (?tema=nero / ?tema=bianco) */
+html[data-tema=nero]{--bg:#0D0B08;--fg:#F4F1EA;--line:rgba(244,241,234,.22);--mut:rgba(244,241,234,.55)}
+html[data-tema=bianco]{--bg:#FFFFFF;--fg:#0D0B08;--line:rgba(13,11,8,.16);--mut:rgba(13,11,8,.5)}
+html[data-tema] body,html[data-tema] .stage,html[data-tema] .paper,html[data-tema] footer{background:var(--bg);color:var(--fg)}
+html[data-tema] .hint{color:var(--mut)}
+html[data-tema] .btn{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+html[data-tema] .btn.wide{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+html[data-tema] .logos a{border:1.5px solid var(--line)}
+html[data-tema=nero] .logos img{filter:invert(1)}
+html[data-tema] .paper#servizi{padding-top:40px}
+html[data-tema] footer{border-top:1px solid var(--line)}
+html[data-tema=bianco] .face{box-shadow:0 24px 50px -22px rgba(13,11,8,.45)}
+@media (prefers-reduced-motion:reduce){.card.flipped .back a.n::after{animation:none;opacity:.8}}
+</style>
+</head>
+<body>
+
+<section class="stage">
+  <div class="scene">
+    <div class="card" id="card" role="button" aria-label="Biglietto da visita: tocca per girarlo">
+      <div class="face front"><img src="img/fronte.png" alt="giamo studio — 1 brand e grafica, 2 marketing e social, 3 soluzioni ia, 4 siti web ed e-commerce"><div class="glare"></div></div>
+      <div class="face back"><img src="img/retro.png" alt="Gianmarco Tubani — +39 377 995 1275 — infogiamostudio@gmail.com"><div class="glare"></div>
+        <a class="n" href="#s1" data-s="1" aria-label="1 brand e grafica" style="left:69.3%;top:27.6%;width:14%;height:9.5%"></a>
+        <a class="n" href="#s2" data-s="2" aria-label="2 marketing e social" style="left:44.4%;top:40.6%;width:14%;height:9.5%"></a>
+        <a class="n" href="#s3" data-s="3" aria-label="3 soluzioni ia" style="left:44%;top:53.6%;width:14%;height:9.5%"></a>
+        <a class="n" href="#s4" data-s="4" aria-label="4 siti web ed e-commerce" style="left:17.6%;top:66.6%;width:14%;height:9.5%"></a>
+        <a class="l" href="tel:+393779951275" aria-label="Chiama" style="left:30%;top:85.2%;width:40%;height:4.2%"></a>
+        <a class="l" href="mailto:infogiamostudio@gmail.com" aria-label="Scrivi una mail" style="left:18.5%;top:89.6%;width:63%;height:4.4%"></a>
+      </div>
+    </div>
+  </div>
+  <p class="hint cv" id="hint">muovila col dito, toccala per girarla</p>
+  <nav class="actions cv">
+    <a class="btn" href="tel:+393779951275">chiama</a>
+    <a class="btn" href="https://api.whatsapp.com/send?phone=393779951275">whatsapp</a>
+    <a class="btn" href="mailto:infogiamostudio@gmail.com">mail</a>
+    <a class="btn" href="#servizi">servizi</a>
+    <a class="btn wide" href="giamo-studio.vcf" download="Gianmarco Tubani - Giamo Studio.vcf">salva contatto</a>
+  </nav>
+</section>
+
+<section class="paper" id="servizi">
+  <div class="wrap">
+    <h2 class="cv">cosa facciamo</h2>
+    <ol class="serv">
+      <li id="s1"><span class="num cv">1</span><h3 class="cv">brand e grafica</h3><p>Identità visive, loghi e tutta la grafica che serve dopo: locandine e contenuti per eventi, merch, presentazioni.</p></li>
+      <li id="s2"><span class="num cv">2</span><h3 class="cv">marketing e social</h3><p>Direzione creativa continuativa, piani editoriali, contenuti, campagne Meta Ads e newsletter.</p></li>
+      <li id="s3"><span class="num cv">3</span><h3 class="cv">soluzioni ia</h3><p>Automazioni, gestionali su misura e assistenti che tolgono ore di lavoro ripetitivo.</p></li>
+      <li id="s4"><span class="num cv">4</span><h3 class="cv">siti web ed e-commerce</h3><p>Siti veloci, landing page e negozi Shopify, dal progetto al caricamento dei prodotti.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="paper" style="padding-top:8px">
+  <div class="wrap">
+    <h2 class="cv">abbiamo lavorato con</h2>
+    <div class="logos">
+      <a href="https://www.instagram.com/balaganroma/" target="_blank" rel="noopener"><img src="loghi/balagan.png" alt="Balagan Roma"></a>
+      <a href="https://www.instagram.com/littleamericastore/" target="_blank" rel="noopener"><img src="loghi/little-america.png" alt="Little America"></a>
+      <a href="https://www.instagram.com/circoloilluminati/" target="_blank" rel="noopener"><img src="loghi/circolo.png" alt="Circolo degli Illuminati"></a>
+      <a href="https://www.instagram.com/amiciebuonvino/" target="_blank" rel="noopener"><img src="loghi/amici-buon-vino.png" alt="Amici & Buon Vino"></a>
+      <a href="https://www.instagram.com/parcocaracalla/" target="_blank" rel="noopener"><img src="loghi/parco-caracalla.png" alt="Parco Caracalla"></a>
+      <a href="https://www.instagram.com/amor_runclub/" target="_blank" rel="noopener"><img src="loghi/amor-run-club.png" alt="Amor Run Club"></a>
+      <a href="https://www.instagram.com/raw_125_/" target="_blank" rel="noopener"><img src="loghi/raw125.png" alt="RAW 125"></a>
+      <a href="https://www.instagram.com/sunday.collectiv3/" target="_blank" rel="noopener"><img src="loghi/sunday-collective.png" alt="Sunday Collective"></a>
+      <a href="https://www.instagram.com/amor_tours/" target="_blank" rel="noopener"><img src="loghi/amor-tours.png" alt="Amor Tours"></a>
+      <a href="https://www.instagram.com/amor_cooking/" target="_blank" rel="noopener"><img src="loghi/amor-cooking.png" alt="Amor Cooking"></a>
+      <a href="https://romadv.it/" target="_blank" rel="noopener"><img src="loghi/romadv.png" alt="ROMADV"></a>
+      <a href="https://www.instagram.com/otticacasaccia/" target="_blank" rel="noopener"><img src="loghi/ottica-casaccia.png" alt="Ottica Casaccia"></a>
+    </div>
+    <p class="own">E un prodotto nostro: <a href="https://midivrs.com" target="_blank" rel="noopener">Midivrs</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <p class="cv">giamo studio</p>
+  <p>Gianmarco Tubani · Roma</p>
+  <p><a href="mailto:infogiamostudio@gmail.com">infogiamostudio@gmail.com</a></p>
+  <p><a href="tel:+393779951275" style="white-space:nowrap">+39 377 995 1275</a></p>
+</footer>
+
+<script>
+(()=>{
+  const card=document.getElementById('card'), hint=document.getElementById('hint');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let flipped=false, rx=0, ry=0, tx=0, ty=0, flip=0, tflip=0, touching=false, gyro=false;
+  let down=null;
+  const MAX=18;
+  function setGlare(px,py,on){card.style.setProperty('--gx',(px*100)+'%');card.style.setProperty('--gy',(py*100)+'%');card.style.setProperty('--go',on?1:0)}
+  function aim(e){
+    const r=card.getBoundingClientRect();
+    const px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+    ty=(px-.5)*2*MAX*(flipped?-1:1); tx=-(py-.5)*2*MAX; setGlare(flipped?1-px:px,py,true);
+  }
+  card.addEventListener('pointerdown',e=>{
+    if(e.target.closest('a'))return;
+    down={x:e.clientX,y:e.clientY,t:performance.now()}; touching=true; aim(e); askGyro();
+  });
+  card.addEventListener('pointermove',e=>{ if(touching||e.pointerType==='mouse')aim(e) });
+  const end=e=>{
+    if(down&&e.type==='pointerup'){
+      const d=Math.hypot(e.clientX-down.x,e.clientY-down.y), dt=performance.now()-down.t;
+      if(d<10&&dt<450)toggle();
+    }
+    down=null; touching=false; if(!gyro){tx=0;ty=0} setGlare(.5,.3,false);
+  };
+  card.addEventListener('pointerup',end); card.addEventListener('pointercancel',end);
+  card.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse'){tx=0;ty=0;setGlare(.5,.3,false)} });
+  card.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()} });
+  card.tabIndex=0;
+  function toggle(){flipped=!flipped; tflip=flipped?180:0; card.classList.toggle('flipped',flipped);
+    hint.textContent=flipped?'tocca un numero per il servizio':'muovila col dito, toccala per girarla'}
+  card.querySelectorAll('a.n').forEach(a=>a.addEventListener('click',()=>{
+    const li=document.getElementById('s'+a.dataset.s); li.classList.add('flash'); setTimeout(()=>li.classList.remove('flash'),1600);
+  }));
+  // giroscopio (su iPhone chiede il permesso al primo tocco)
+  let asked=false;
+  function askGyro(){
+    if(asked)return; asked=true;
+    const D=window.DeviceOrientationEvent; if(!D)return;
+    const start=()=>{gyro=true; addEventListener('deviceorientation',o=>{
+      if(touching||o.beta==null)return;
+      const g=Math.max(-25,Math.min(25,o.gamma)), b=Math.max(-25,Math.min(25,o.beta-50));
+      ty=g*.7*(flipped?-1:1); tx=-b*.6;
+    })};
+    if(typeof D.requestPermission==='function'){D.requestPermission().then(s=>{if(s==='granted')start()}).catch(()=>{})}
+    else start();
+  }
+  // piccolo movimento d'ingresso: fa capire che la card si muove
+  const front=card.querySelector('.front'), back=card.querySelector('.back'); let showingFront=null;
+  const t0=performance.now();
+  function frame(now){
+    const intro=reduce?0:Math.max(0,1-(now-t0)/2600);
+    const ix=intro?Math.sin((now-t0)/260)*7*intro:0, iy=intro?Math.cos((now-t0)/340)*10*intro:0;
+    rx+=(tx+ix-rx)*.12; ry+=(ty+iy-ry)*.12; flip+=(tflip-flip)*.14;
+    card.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${(ry+flip).toFixed(2)}deg)`;
+    // quale faccia si vede: calcolato qui, non affidato a backface-visibility (WebKit a volte lo ignora)
+    const fr=Math.cos((ry+flip)*Math.PI/180)>=0;
+    if(fr!==showingFront){showingFront=fr; front.style.visibility=fr?'visible':'hidden'; back.style.visibility=fr?'hidden':'visible'}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
