@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-tema="bianco">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -10,11 +10,10 @@
 <meta property="og:image" content="https://giamostudio.it/card/img/og.jpg">
 <meta property="og:url" content="https://giamostudio.it/card/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0D0B08">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preload" href="img/fronte.png" as="image">
-<script>(()=>{const t=new URLSearchParams(location.search).get('tema');if(t==='nero'||t==='bianco'){document.documentElement.dataset.tema=t;document.querySelector('meta[name=theme-color]').content=t==='nero'?'#0D0B08':'#FFFFFF'}})()</script>
 <style>
 @font-face{font-family:"Coolvetica";src:url(fonts/coolvetica.woff2) format("woff2");font-display:swap}
 :root{--y:#FED519;--r:#EE282A;--k:#0D0B08}
@@ -64,14 +63,12 @@ h2{font-size:clamp(30px,8.4vw,44px);line-height:1;letter-spacing:-.01em;margin-b
 @media(min-width:700px){.logos{max-width:380px;gap:40px 30px}.logos img{width:calc(var(--w) * 1.2)}}
 footer{background:var(--k);color:var(--y);padding:40px 22px 56px;text-align:center;font-size:18px;line-height:1.6}
 footer .cv{font-size:30px}
-/* prova B: solo la card nera e gialla, pagina semplice (?tema=nero / ?tema=bianco) */
-html[data-tema=nero]{--bg:#0D0B08;--fg:#F4F1EA;--line:rgba(244,241,234,.22);--mut:rgba(244,241,234,.55)}
+/* pagina bianca semplice, solo la card gialla e nera (scelta di Gianmarco 27/11) */
 html[data-tema=bianco]{--bg:#FFFFFF;--fg:#0D0B08;--line:rgba(13,11,8,.16);--mut:rgba(13,11,8,.5)}
 html[data-tema] body,html[data-tema] .stage,html[data-tema] .paper,html[data-tema] footer{background:var(--bg);color:var(--fg)}
 html[data-tema] .hint{color:var(--mut)}
 html[data-tema] .btn{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
 html[data-tema] .btn.wide{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-html[data-tema=nero] .logos img{filter:invert(1)}
 html[data-tema] .paper#servizi{padding-top:40px}
 html[data-tema] footer{border-top:1px solid var(--line)}
 html[data-tema=bianco] .face{box-shadow:0 24px 50px -22px rgba(13,11,8,.45)}
